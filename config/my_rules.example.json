@@ -1,0 +1,30 @@
+{
+  "my_name": "Your name in the export",
+  "allowed_chats": [],
+  "blocked_senders": [],
+  "blocked_terms": [
+    "password",
+    "passwords",
+    "passcode",
+    "PIN",
+    "PINs",
+    "OTP",
+    "OTPs"
+  ],
+  "priority_senders": [],
+  "keywords": [
+    "please",
+    "can you",
+    "can someone",
+    "need",
+    "needs",
+    "urgent",
+    "deadline",
+    "due",
+    "confirm",
+    "missing",
+    "waiting",
+    "reply here"
+  ],
+  "important_email_senders": []
+}

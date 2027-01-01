@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aret</title>
+  <link rel="icon" href="/static/icon.svg">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/main.js"></script>
+</head>
+<body>
+  <svg hidden><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 5v14"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.500A7.500 7.500 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500z"/></symbol></svg>
+
+  <aside id="sidebar">
+    <a class="brand" href="#overview"><img src="/static/icon.svg" alt="" width="32" height="32"><span>aret</span></a>
+    <nav aria-label="Main">
+      <p class="group">Today</p>
+      <a href="#overview" data-page="overview" title="Overview"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Overview</span></a>
+      <p class="group">Sources</p>
+      <a href="#chats" data-page="chats" title="Chats"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span>Chats</span></a>
+      <a href="#email" data-page="email" title="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span>Email</span></a>
+      <p class="group">Plan</p>
+      <a href="#reminders" data-page="reminders" title="Reminders"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Reminders</span><b id="suggest-count" class="count" title="Suggested reminders" hidden></b></a>
+      <p class="group">App</p>
+      <a href="#settings" data-page="settings" title="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></a>
+    </nav>
+    <button type="button" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-side"/></svg><span>Collapse</span></button>
+    <div id="resizer" role="separator" aria-orientation="vertical" aria-label="Sidebar width" tabindex="0"></div>
+  </aside>
+
+  <div class="page">
+    <header class="topbar">
+      <h1 id="page-title">Overview</h1>
+      <a id="demo-badge" class="badge" href="#settings" hidden>Demo data</a>
+      <a id="paused-badge" class="badge strong" href="#settings" hidden>Paused</a>
+      <button type="button" id="theme" class="icon"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <div class="bell">
+        <button type="button" id="bell" class="icon" aria-label="Notifications" aria-expanded="false" aria-controls="notifications"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span id="unread" hidden></span></button>
+        <div id="notifications" class="panel" hidden>
+          <div class="panel-top"><h2>Notifications</h2><button type="button" id="mark-read" class="link">Mark all read</button></div>
+          <ul id="notes"></ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section data-section="overview">
+        <div class="hello">
+          <p id="greeting">Hello</p>
+          <div class="chips">
+            <a class="secondary" href="#email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Check email</a>
+            <a class="secondary" href="#chats"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Check a chat</a>
+            <button type="button" id="hello-reminder" class="secondary"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>New reminder</button>
+          </div>
+        </div>
+        <dl id="overview-counts" class="counts"></dl>
+        <div class="split wide-left">
+        <div>
+        <h2>Do first</h2>
+        <p id="overview-status" class="status" role="status"></p>
+        <ul id="overview-items" class="cards"></ul>
+        </div>
+        <div>
+        <h2>Next reminders</h2>
+        <p id="overview-reminder-status" class="status"></p>
+        <ul id="overview-reminders" class="cards"></ul>
+        </div>
+        </div>
+      </section>
+
+      <section data-section="chats" hidden>
+        <div class="split wide-right">
+        <div class="box">
+          <div id="chat-dates">
+            <div class="row">
+              <label class="grow">From <input id="start" type="date" required></label>
+              <label class="grow">To <input id="end" type="date" required></label>
+            </div>
+            <div class="chips">
+              <button type="button" class="secondary" data-days="7">Last 7 days</button>
+              <button type="button" class="secondary" data-days="30">Last 30 days</button>
+            </div>
+          </div>
+          <h2 id="exports-title">Your exported chats</h2>
+          <p id="exports-status" class="status" role="status"></p>
+          <ul id="exports" class="chat-list"></ul>
+          <details id="how-to">
+            <summary>How to add a chat</summary>
+            <p>On your phone, open the chat and choose <b>Export chat</b>, then <b>Without media</b>. Send the file to yourself, then download it here. New exports appear by themselves.</p>
+            <a class="secondary" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+            <label>Or choose a .zip or .txt from another folder
+              <input id="file" type="file" accept=".txt,.zip">
+            </label>
+          </details>
+        </div>
+        <div>
+        <h2 id="chat-name">Needs your attention</h2>
+        <dl id="chat-counts" class="counts" hidden></dl>
+        <p id="chat-status" class="status empty" role="status">Choose a chat to see what needs you.</p>
+        <button type="button" id="allow-chat" class="primary" hidden>Allow this chat</button>
+        <ul id="chat-items" class="cards"></ul>
+        </div>
+        </div>
+      </section>
+
+      <section data-section="email" hidden>
+        <div class="box row">
+          <label class="grow" id="email-days-label">Inbox from
+            <select id="email-days">
+              <option value="1">Last day</option>
+              <option value="7" selected>Last 7 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+          </label>
+          <p id="email-demo-note" class="grow" hidden>Invented school emails, as if today were 11 January 2027.</p>
+          <button type="button" id="check-email" class="primary">Check email</button>
+        </div>
+        <dl id="email-counts" class="counts" hidden></dl>
+        <p id="email-status" class="status" role="status">Press Check email to start.</p>
+        <button type="button" class="primary connect-google" id="email-connect" hidden>Connect Gmail</button>
+        <div class="heading filters">
+          <div id="email-filters" class="chips" role="group" aria-label="Show emails about"></div>
+          <div id="email-research"></div>
+        </div>
+        <p id="email-none" class="status empty" hidden>No flagged emails have this label.</p>
+        <ul id="email-items" class="cards"></ul>
+        <div id="leads" hidden>
+          <h2>From senders you have not allowed</h2>
+          <p class="hint">Found by subject line only. These were not sent to Claude. Check who sent one before you reply, and never pay a fee to apply.</p>
+          <ul id="lead-items" class="cards"></ul>
+        </div>
+      </section>
+
+      <section data-section="reminders" hidden>
+        <div id="suggest" class="box" hidden>
+          <div class="heading"><div><h2>Suggested reminders</h2><p id="suggest-note" class="hint"></p></div><button type="button" id="add-all" class="primary">Add all</button></div>
+          <ul id="suggest-items"></ul>
+        </div>
+        <div class="heading"><div id="event-tabs" class="chips" role="group" aria-label="Show events"></div><button type="button" id="new-reminder" class="primary">New reminder</button></div>
+        <p id="reminder-status" class="status" role="status"></p>
+        <button type="button" class="primary connect-google" id="reminder-connect" hidden>Connect Google Calendar</button>
+        <div id="events"></div>
+      </section>
+
+      <section data-section="settings" hidden>
+        <div class="split even">
+        <div class="box">
+          <h2>General</h2>
+          <label class="switch-row"><span><b>Dark theme</b><small>Follows your computer until you choose.</small></span><input type="checkbox" role="switch" id="set-dark"></label>
+          <label class="switch-row"><span><b>Pause aret</b><small>Nothing is sent to Claude, for chats or email.</small></span><input type="checkbox" role="switch" id="set-paused"></label>
+          <label class="switch-row"><span><b>Demo data</b><small>Show invented chats and emails, for presentations.</small></span><input type="checkbox" role="switch" id="set-demo"></label>
+          <label class="switch-row"><span><b>Notifications</b><small>Show urgent emails, reminders and problems on the bell.</small></span><input type="checkbox" role="switch" id="set-notifications"></label>
+        </div>
+        <div class="box">
+          <h2>Google</h2>
+          <p id="google-status" class="status" role="status"></p>
+          <button type="button" class="secondary connect-google" id="settings-connect">Connect Google</button>
+          <p class="hint">Gmail is read-only: aret cannot send, change or delete email. Calendar access covers the "aret" calendar, plus when you are busy in your main calendar, but never what the events are.</p>
+        </div>
+        </div>
+        <form class="box" id="rules-form">
+          <h2>Your rules</h2>
+          <p class="hint">One per line. These apply to your own chats and email, and stay on this computer.</p>
+          <label>Your name<small>Exactly as it appears in your WhatsApp exports.</small><input id="rule-my_name" required autocomplete="off"></label>
+          <div class="two">
+            <label>Allowed chats<small>A contact or group name. Others are blocked.</small><textarea id="rule-allowed_chats" rows="4" spellcheck="false"></textarea></label>
+            <label>Allowed email senders<small>An address or a domain, such as school.org.</small><textarea id="rule-allowed_email_senders" rows="4" spellcheck="false"></textarea></label>
+            <label>Important email senders<small>Always allowed and always flagged.</small><textarea id="rule-important_email_senders" rows="4" spellcheck="false"></textarea></label>
+            <label>Blocked senders<small>Names, phone numbers or email addresses.</small><textarea id="rule-blocked_senders" rows="4" spellcheck="false"></textarea></label>
+            <label>Blocked terms<small>Anything containing one is never sent.</small><textarea id="rule-blocked_terms" rows="4" spellcheck="false"></textarea></label>
+            <label>Chat keywords<small>Chat messages with one are sent to Claude.</small><textarea id="rule-keywords" rows="4" spellcheck="false"></textarea></label>
+            <label>Priority senders<small>Their chat messages are always sent.</small><textarea id="rule-priority_senders" rows="4" spellcheck="false"></textarea></label>
+            <label>Internship words<small>Emails with one are always flagged.</small><textarea id="rule-internship_words" rows="4" spellcheck="false"></textarea></label>
+            <label>Award words<small>Emails with one are always flagged.</small><textarea id="rule-award_words" rows="4" spellcheck="false"></textarea></label>
+          </div>
+          <p id="rules-status" class="status" role="status"></p>
+          <div class="row end"><button class="primary">Save rules</button></div>
+        </form>
+        <div class="box heading">
+          <div><h2>Saved data</h2>
+          <p class="hint">Flagged messages are kept on this computer for 30 days so pages load quickly. Blocked text is never saved.</p></div>
+          <button type="button" id="clear-saved" class="secondary">Clear saved data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="reminder-dialog" aria-labelledby="reminder-dialog-title">
+    <form id="reminder-form">
+      <h2 id="reminder-dialog-title">New reminder</h2>
+      <label>Task <input id="title" maxlength="200" required autocomplete="off"></label>
+      <label>When <input id="time" type="datetime-local" required></label>
+      <label>What is required<small>Documents, place, cost or anything else to remember.</small><textarea id="details" rows="4" maxlength="2000"></textarea></label>
+      <p class="hint">Everything here is saved to your Google Calendar.</p>
+      <p id="dialog-status" class="status" role="status"></p>
+      <div class="row end">
+        <button type="button" id="cancel-reminder" class="secondary">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="event-dialog" aria-labelledby="event-title"><div id="event-body"></div></dialog>
+  <dialog id="name-dialog" aria-labelledby="name-title">
+    <h2 id="name-title">Which one is you?</h2>
+    <p class="hint">aret never sends your own messages to Claude, so it needs to know your name. It is saved in Settings, so you are asked only once.</p>
+    <ul id="name-choices" class="chat-list"></ul>
+    <p class="hint">Choose "I am not listed" only if you have written nothing in this chat.</p>
+    <div id="name-actions" class="row end"></div>
+  </dialog>
+  <p id="toast" role="status" hidden></p>
+</body>
+</html>

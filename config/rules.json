@@ -1,0 +1,47 @@
+{
+  "my_name": "Sam",
+  "allowed_chats": [
+    "Mum",
+    "Riverside Residents",
+    "Hackathon Team"
+  ],
+  "blocked_senders": [
+    "Mega Deals",
+    "Recruiter Rob",
+    "promotions@northfield-school.example"
+  ],
+  "blocked_terms": [
+    "password",
+    "passwords",
+    "passcode",
+    "PIN",
+    "PINs",
+    "OTP",
+    "OTPs"
+  ],
+  "priority_senders": [
+    "Aisha Khan"
+  ],
+  "keywords": [
+    "please",
+    "can you",
+    "can someone",
+    "need",
+    "needs",
+    "urgent",
+    "deadline",
+    "due",
+    "confirm",
+    "missing",
+    "waiting",
+    "reply here"
+  ],
+  "allowed_email_senders": [
+    "northfield-school.example",
+    "awards@youthscience.example"
+  ],
+  "important_email_senders": [
+    "careers@northfield-school.example",
+    "youthscience.example"
+  ]
+}

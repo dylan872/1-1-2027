@@ -1,0 +1,10 @@
+From: School Library <library@northfield-school.example>
+To: Sam <sam@pupils.example>
+Subject: Overdue book
+Date: Wed, 06 Jan 2027 14:31:00 +0000
+Message-ID: <sample-13@aret.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+"The Tide Atlas" is overdue. Please return it or renew it when you can.

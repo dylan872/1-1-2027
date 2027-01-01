@@ -1,0 +1,24 @@
+From: School Office <office@northfield-school.example>
+To: Sam <sam@pupils.example>
+Subject: Photo day
+Date: Wed, 06 Jan 2027 10:24:00 +0000
+Message-ID: <sample-12@aret.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1369255437435978235=="
+
+--===============1369255437435978235==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+School photos are on Tuesday 19 January. Return the attached order form by Fr=
+iday 15 January if you want prints.
+
+--===============1369255437435978235==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="order-form.txt"
+MIME-Version: 1.0
+
+ATTACHMENT-ONLY order form password: none
+
+--===============1369255437435978235==--

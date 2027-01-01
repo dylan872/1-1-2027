@@ -1,0 +1,45 @@
+# Other people's projects, kept for ideas only
+reference/
+
+# Secrets: API keys and Google sign-in files
+.env
+.env.*
+google_client*.json
+google_token*.json
+client_secret*.json
+credentials*.json
+*.pem
+*.key
+
+# Your own rules: they name real people and chats
+config/my_rules*
+!config/my_rules.example.json
+
+# Real chats, emails and saved results. Only the invented samples are shared.
+data/*
+!data/sample/
+*.db
+*.db-*
+*.sqlite*
+*.zip
+*.eml
+*.mbox
+WhatsApp Chat*
+!data/sample/WhatsApp Chat*.txt
+!data/sample/email/*.eml
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# This computer's own settings and logs
+.vscode/
+.idea/
+.claude/
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
